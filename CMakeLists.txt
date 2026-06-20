@@ -12,7 +12,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 
-find_package(OpenGL REQUIRED)
+find_package(Vulkan REQUIRED)
 
 set(EXTERN_DIR ${CMAKE_CURRENT_SOURCE_DIR}/extern)
 set(PROJ_DIR ${CMAKE_CURRENT_SOURCE_DIR}/src)
@@ -32,7 +32,7 @@ set(IMGUI_SOURCES
     ${IMGUI_DIR}/imgui_tables.cpp
     ${IMGUI_DIR}/imgui_widgets.cpp
     ${IMGUI_DIR}/backends/imgui_impl_glfw.cpp
-    ${IMGUI_DIR}/backends/imgui_impl_opengl3.cpp
+    ${IMGUI_DIR}/backends/imgui_impl_vulkan.cpp
 )
 
 set(STB_DIR ${EXTERN_DIR}/stb)
@@ -75,6 +75,7 @@ add_executable(${PROJECT_NAME}
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     ${PROJ_DIR}
+    ${Vulkan_INCLUDE_DIRS}
     ${GLAD_INCLUDE_DIR}
     ${IMGUI_DIR}
     ${IMGUI_DIR}/backends
@@ -84,8 +85,8 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
+    ${Vulkan_LIBRARIES}
     glfw
-    ${OPENGL_LIBRARIES}
 )
 
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/assets DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
@@ -94,4 +95,5 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
     IMGUI_IMPL_OPENGL_LOADER_GLAD
     GLAD_GL_IMPLEMENTATION
     GLFW_INCLUDE_NONE
+    # GLFW_INCLUDE_VULKAN
 )
