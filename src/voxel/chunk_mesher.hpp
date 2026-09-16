@@ -16,6 +16,7 @@ public:
 	~ChunkMesher();
 
 	void update(const Voxel *voxel, const ChunkID &chunk_id);
+	void render() const override;
 
 protected:
 	glm::mat4x4 getTransform() const override;

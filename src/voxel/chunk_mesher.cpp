@@ -119,3 +119,8 @@ GLuint ChunkMesher::getShader() const {
 	if (shaderLoadVF(&shader, SHADER_PATH "voxel.vert", SHADER_PATH "voxel.frag")) throw;
 	return shader;
 }
+
+void ChunkMesher::render() const {
+	glBindTexture(GL_TEXTURE_2D, m_texture);
+	Renderable::render();
+}
