@@ -10,11 +10,10 @@ Chunk::Chunk(const Voxel* voxel)
 }
 
 void Chunk::set(const glm::uvec3 &id, const Block &cell) {
-	if ((cell.type || cell.user)
-		&& (!m_cells[id.x][id.y][id.z].type && !m_cells[id.x][id.y][id.z].user)) {
+	if (cell.type != BlockType::Air && get(id).type == BlockType::Air) {
 		m_count++;
-	} else if ((!cell.type && !cell.user)
-		&& (m_cells[id.x][id.y][id.z].type || m_cells[id.x][id.y][id.z].user)) {
+	} 
+	else if(cell.type == BlockType::Air && get(id).type != BlockType::Air) {
 		m_count--;
 	}
 

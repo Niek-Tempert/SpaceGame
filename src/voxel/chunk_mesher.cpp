@@ -60,14 +60,14 @@ void ChunkMesher::update(const Voxel *voxel, const ChunkID &chunk_id) {
 		for (u32 y = 0; y < Chunk::size.y; ++y) {
 			for (u32 z = 0; z < Chunk::size.z; ++z) {
 				const Block &cell = chunk->get({ x, y, z });
-				if (!cell.type) continue;
+				if (cell.type == BlockType::Air) continue;
 
 				glm::ivec3 id = Voxel::compoundID(chunk_id, { x, y, z });
 				glm::vec3 col = glm::vec3((f32)id.x, (f32)id.y, (f32)id.z);
 				for (u32 i = 0; i < 6; ++i) {
-					auto &dir = MeshConsts::axis[i];
-					auto *neighbor = voxel->get(id + dir);
-					if (neighbor && neighbor->type) continue;
+					const glm::ivec3& dir = MeshConsts::axis[i];
+					const Block& neighbor = voxel->get(id + dir);
+					if ((u32)neighbor.type) continue;
 
 					for (u32 index : MeshConsts::faceIndices) {
 						m_indices.push_back(index + (u32)m_vertices.size());

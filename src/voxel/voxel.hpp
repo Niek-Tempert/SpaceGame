@@ -32,25 +32,26 @@ class Voxel
 	: public IRenderable
 	, public CameraProvider {
 public:
+	static ChunkID id2chunkID(const CellID& id);
+	static SubID id2subID(const CellID& cell_id);
+	static CellID compoundID(const ChunkID& chunk_id, const SubID& sub_id);
+	
 	Voxel(const Scene* parent);
 	~Voxel();
 
 	void set(const CellID& id, const Block& cell);
-	const Block* get(const CellID& id) const;
-	const std::map<glm::ivec3, Chunk*, ivec3Less>& getChunks() const;
-	const glm::mat4& getTransform() const;
-	void setTransform(const glm::mat4& transform);
-
+	const Block& get(const CellID& id) const;
+	
 	void update(const CellID& id);
-	void remesh();
 	void render() const override;
-
+	void remesh();
+	
 	RaycastResult raycast(const glm::vec3& start, const glm::vec3& direction, f32 max);
 	
-	static ChunkID id2chunkID(const CellID& id);
-	static SubID id2subID(const CellID& cell_id);
-	static CellID compoundID(const ChunkID& chunk_id, const SubID& sub_id);
-
+	const glm::mat4& getTransform() const;
+	void setTransform(const glm::mat4& transform);
+	const std::map<glm::ivec3, Chunk*, ivec3Less>& getChunks() const;
+	
 private:
 	std::map<glm::ivec3, Chunk*, ivec3Less> m_chunks;
 	glm::mat4 m_transform;

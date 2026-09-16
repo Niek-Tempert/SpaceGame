@@ -15,7 +15,10 @@ static void buildVoxel(Voxel *voxel, i32 length, glm::vec3 position) {
 				glm::vec3 vec = { (f32)x, (f32)y, (f32)z };
 				if (glm::length(vec) > (f32)length) continue;
 
-				voxel->set({ x, y, z }, { (u32)BlockTypes::Wool, NULL });
+				voxel->set({ x, y, z }, Block {
+					BlockType::Wool, 
+					NULL
+				});
 			}
 		}
 	}
@@ -105,12 +108,12 @@ void Scene::update() {
     m_blockSelect.setTransform(model);
 
     if (getMouse(GLFW_MOUSE_BUTTON_1) && result.hit) {
-        hit_voxel->set(result.id, { (u32)BlockTypes::Air, NULL });
+        hit_voxel->set(result.id, { BlockType::Air, NULL });
         hit_voxel->update(result.id);
     }
 
     if (getMouse(GLFW_MOUSE_BUTTON_2) && result.hit) {
-        hit_voxel->set(result.id + result.normal, { (u32)BlockTypes::Wool, NULL });
+        hit_voxel->set(result.id + result.normal, { BlockType::Wool, NULL });
         hit_voxel->update(result.id + result.normal);
     }
 }

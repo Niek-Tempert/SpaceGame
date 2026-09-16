@@ -2,12 +2,12 @@
 
 #include <common/types.h>
 
-enum class BlockTypes {
+enum class BlockType {
 	Air = 0,
 	Wool = 1
 };
 
 struct Block {
-	u32 type;
+	BlockType type;
 	void* user;
 };
