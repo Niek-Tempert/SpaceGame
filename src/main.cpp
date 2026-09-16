@@ -5,6 +5,7 @@
 #include <stdexcept>
 #include <cstdlib>
 #include <vector>
+#include <common/error.h>
 
 #include <engine/engine.hpp>
 
@@ -89,18 +90,15 @@ private:
 	GLFWwindow* m_window;
 };
 
-i32 main() {
+code main() {
 	HelloTriangleApplication app;
 
     try {
         app.run();
     } catch (const std::exception& e) {
         std::cerr << e.what() << std::endl;
-        return EXIT_FAILURE;
+        return CODE_ERR;
     }
 
-	// Engine engine{};
-	// engine.exec();
-    
-	return EXIT_SUCCESS;
+	return CODE_OK;
 }
