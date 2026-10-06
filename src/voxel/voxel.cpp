@@ -62,6 +62,7 @@ const Block& Voxel::get(const glm::ivec3 &id) const {
 	return empty;
 }
 
+// Source: https://lodev.org/cgtutor/raycasting.html
 RaycastResult Voxel::raycast(const glm::vec3 &start, const glm::vec3 &direction, f32 max_distance) {
 	glm::mat4 voxel_transform = this->m_transform;
 	glm::mat4 voxel_transform_inv = glm::inverse(voxel_transform);
