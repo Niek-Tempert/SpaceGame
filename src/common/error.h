@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BASE_ERROR_H
+#define BASE_ERROR_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -6,28 +7,34 @@ extern "C" {
 
 #include "helpers.h"
 #include "types.h"
-#include "log.h"
 
-typedef i32 code;
+typedef int code;
 
-const char* codeToStr(code err);
-code logErr(code err, const char* filename, i32 line, const char* func);
+const char* codeName(code err);
+code logErr(code err, const char* filename, int line, const char* func, const char* msg, ...);
 
-#ifdef CODE_LOG
-#define ERR(err) logErr(err, __FILENAME__, __LINE__, __func__)
+#ifdef MSG_LOG
+#define MSG(err, ...) logErr(err, __FILENAME__, __LINE__, __func__, ##__VA_ARGS__, "")
 #else
-#define ERR(err) err
+#define MSG(err, ...) err
 #endif
 
-#define CODE_OK                      0
-#define CODE_ERR                ERR(-1)
-#define CODE_MEM_ERR            ERR(-2)
-#define CODE_SHADER_ERR         ERR(-3)
-#define CODE_FILE_ERR           ERR(-4)
-#define CODE_GLFW_ERR           ERR(-5)
-#define CODE_OUTOFBOUNDS_ERR    ERR(-6)
-#define CODE_RANGE_ERR          ERR(-7)
+#define IGNORE(expr)     (void)expr
+
+#define RC_OK               0
+
+#define RC_WARN             1
+#define RC_WSHRINK          2
+
+#define RC_ERR             -1
+#define RC_ENOMEM          -2
+#define RC_ESHADER         -3
+#define RC_EFILE           -4
+#define RC_EOUTOFBOUNDS    -6
+#define RC_ERANGE          -7
 
 #ifdef __cplusplus
 }
+#endif
+
 #endif

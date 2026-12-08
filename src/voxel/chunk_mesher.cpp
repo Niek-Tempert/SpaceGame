@@ -116,7 +116,7 @@ std::vector<u32> ChunkMesher::getIndices() const {
 
 GLuint ChunkMesher::getShader() const {
 	GLuint shader = 0;
-	if (shaderLoadVF(&shader, SHADER_PATH "voxel.vert", SHADER_PATH "voxel.frag")) throw;
+	IGNORE(shaderLoadVF(&shader, SHADER_PATH "voxel.vert", SHADER_PATH "voxel.frag"));
 	return shader;
 }
 

@@ -42,6 +42,6 @@ std::vector<glm::vec3> Crossair::getVertices() const {
 
 GLuint Crossair::getShader() const {
     GLuint shader = 0;
-    if (shaderLoadVF(&shader, SHADER_PATH "cursor.vert", SHADER_PATH "cursor.frag")) throw;
+    IGNORE(shaderLoadVF(&shader, SHADER_PATH "cursor.vert", SHADER_PATH "cursor.frag"));
     return shader;
 }

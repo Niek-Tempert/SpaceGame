@@ -51,6 +51,6 @@ std::vector<u32> Skybox::getIndices() const {
 
 GLuint Skybox::getShader() const {
 	GLuint shader = 0;
-    if (shaderLoadVF(&shader, SHADER_PATH "skybox.vert", SHADER_PATH "skybox.frag")) throw;
+    IGNORE(shaderLoadVF(&shader, SHADER_PATH "skybox.vert", SHADER_PATH "skybox.frag"));
     return shader;
 }

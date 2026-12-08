@@ -5,6 +5,9 @@ project(
     LANGUAGES C CXX
 )
 
+add_compile_definitions(CODE_LOG)
+add_compile_options(-Wreturn-type -Wuninitialized -fno-exceptions)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -42,6 +45,7 @@ set(COMMON_SRC
     ${PROJ_DIR}/common/error.c
     ${PROJ_DIR}/common/glutils.c
     ${PROJ_DIR}/common/math.c
+    ${PROJ_DIR}/common/mem.c
     ${PROJ_DIR}/common/strbuff.c
 )
 
@@ -86,6 +90,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 target_link_libraries(${PROJECT_NAME} PRIVATE
     glfw
     ${OPENGL_LIBRARIES}
+    m
 )
 
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/assets DESTINATION ${CMAKE_CURRENT_BINARY_DIR})

@@ -28,7 +28,7 @@ void Engine::exec() {
 		ImGui_ImplGlfw_NewFrame();
 		ImGui::NewFrame();
 		
-		f32 now = glfwGetTime();
+		f64 now = glfwGetTime();
 		m_deltaTime = now - m_time;
 		m_time = now;
 

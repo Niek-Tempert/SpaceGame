@@ -5,6 +5,8 @@
 extern "C" {
 #endif
 
+#include <stddef.h>
+
 #include "types.h"
 
 #define CLAMP(value, min, max) ((value) < (min) ? (min) : ((value) > (max) ? (max) : (value)))
@@ -17,7 +19,8 @@ i32 floorToi32(f32 a);
 f32 snap(f32 v, f32 i);
 f32 wrap(f32 v, f32 a, f32 b);
 f32 saveDivide(f32 a, f32 b);
-u32 nextPow2(u32 a);
+
+size_t nextPow2(size_t a);
 
 #ifdef __cplusplus
 }

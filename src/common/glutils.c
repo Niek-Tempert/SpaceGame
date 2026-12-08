@@ -1,20 +1,22 @@
 #include "glutils.h"
 
 #include <stdio.h>
-#include <stdlib.h>
 
-static code loadFile(char** data, const char* filepath) {
-    code err = CODE_OK;
+#include "mem.h"
+
+NODISCARD static code loadFile(char** data, const char* filepath) {
+    code err = RC_OK;
 
     FILE* file = fopen(filepath, "rb");
-    if (!file) return CODE_FILE_ERR;
+    if (!file) return MSG(RC_EFILE, "Couldn't find file at %s", filepath);
     
-    fseek(file, 0, SEEK_END);
+    if (fseek(file, 0, SEEK_END)) { err = MSG(RC_EFILE); goto cleanup; }
     long length = ftell(file);
-    fseek(file, 0, SEEK_SET);
+    if (length < 0)  { err = MSG(RC_EFILE); goto cleanup; }
+    if (fseek(file, 0, SEEK_SET)) { err = MSG(RC_EFILE); goto cleanup; }
     
     char* buffer = (char*)malloc(length + 1);
-    if(!buffer) { err = CODE_MEM_ERR; goto cleanup; }
+    if (!buffer) { err = MSG(RC_ENOMEM); goto cleanup; }
     
     fread(buffer, 1, length, file);
     buffer[length] = '\0';
@@ -27,8 +29,8 @@ cleanup:
     return err;
 }
 
-static code shaderCompile(GLuint* shader, GLenum type, const char* source) {
-    code err = CODE_OK;
+NODISCARD static code shaderCompile(GLuint* shader, GLenum type, const char* source) {
+    code err = RC_OK;
 
     GLuint id = glCreateShader(type);
     glShaderSource(id, 1, &source, NULL);
@@ -39,9 +41,8 @@ static code shaderCompile(GLuint* shader, GLenum type, const char* source) {
     if (!success) {
         char info_log[512];
         glGetShaderInfoLog(id, 512, NULL, info_log);
-        logError("Shader compilation failed:\n%s", info_log);
         glDeleteShader(id);
-        err = CODE_SHADER_ERR;
+        err = MSG(RC_ESHADER, "Shader compilation failed:\n%s", info_log);
         goto cleanup;
     }
 
@@ -51,85 +52,85 @@ cleanup:
     return err;
 }
 
-static code shaderFromSource(GLuint* shader, GLenum type, const char* source) {
-    code err = CODE_OK;
+NODISCARD static code shaderFromSource(GLuint* program, GLenum type, const char* source) {
+    code err = RC_OK;
 
     GLuint id = 0;
-    if (err = shaderCompile(&id, type, source)) return err;
+    if ((err = shaderCompile(&id, type, source)) < 0) return err;
     
-    GLuint program = glCreateProgram();
-    glAttachShader(program, id);
-    glLinkProgram(program);
+    GLuint newProgram = glCreateProgram();
+    glAttachShader(newProgram, id);
+    glLinkProgram(newProgram);
     
     GLint success;
-    glGetProgramiv(program, GL_LINK_STATUS, &success);
+    glGetProgramiv(newProgram, GL_LINK_STATUS, &success);
     if (!success) {
         char info_log[512];
-        glGetProgramInfoLog(program, 512, NULL, info_log);
-        logError("Program linking failed:\n%s", info_log);
-        glDeleteProgram(program);
-        err = CODE_SHADER_ERR;
+        glGetProgramInfoLog(newProgram, 512, NULL, info_log);
+        glDeleteProgram(newProgram);
+        err = MSG(RC_ESHADER, "Program linking failed:\n%s", info_log);
         goto cleanup;
     }
 
-    *shader = program;
+    *program = newProgram;
 
-cleanup:    
+cleanup:
+    if (err < 0) glDeleteProgram(newProgram);
     glDeleteShader(id);
     return err;
 }
 
-static code shaderFromSourceVF(GLuint* shader, const char* vertex, const char* fragment) {
-    code err = CODE_OK;
+NODISCARD static code shaderFromSourceVF(GLuint* program, const char* vertex, const char* fragment) {
+    code err = RC_OK;
 
     GLuint vshader = 0, fshader = 0;
-    if (err = shaderCompile(&vshader, GL_VERTEX_SHADER, vertex)) return err;
-    if (err = shaderCompile(&fshader, GL_FRAGMENT_SHADER, fragment)) goto cleanup;
+    if ((err = shaderCompile(&vshader, GL_VERTEX_SHADER, vertex)) < 0) return err;
+    if ((err = shaderCompile(&fshader, GL_FRAGMENT_SHADER, fragment)) < 0) goto cleanup;
     
-    GLuint program = glCreateProgram();
-    glAttachShader(program, vshader);
-    glAttachShader(program, fshader);
-    glLinkProgram(program);
+    GLuint newProgram = glCreateProgram();
+    glAttachShader(newProgram, vshader);
+    glAttachShader(newProgram, fshader);
+    glLinkProgram(newProgram);
 
     GLint success;
-    glGetProgramiv(program, GL_LINK_STATUS, &success);
+    glGetProgramiv(newProgram, GL_LINK_STATUS, &success);
     if (!success) {
         char info_log[512];
-        glGetProgramInfoLog(program, 512, NULL, info_log);
-        logError("Program linking failed:\n%s", info_log);
-        glDeleteProgram(program);
-        err = CODE_SHADER_ERR;
+        glGetProgramInfoLog(newProgram, 512, NULL, info_log);
+        glDeleteProgram(newProgram);
+        err = MSG(RC_ESHADER, "Program linking failed:\n%s", info_log);
         goto cleanup;
     }
 
-    *shader = program;
+    *program = newProgram;
     
 cleanup:
+    if (err < 0) glDeleteProgram(newProgram);
     glDeleteShader(vshader);
     glDeleteShader(fshader);
     return err;
 }
 
-code shaderLoadCompute(GLuint* shader, const char* filepath) {
-    code err = CODE_OK;
+code shaderLoadCompute(GLuint* program, const char* filepath) {
+    code err = RC_OK;
 
     char* source = NULL;
-    if (err = loadFile(&source, filepath)) return err;
+    if ((err = loadFile(&source, filepath)) < 0) return err;
     
-    err = shaderFromSource(shader, GL_COMPUTE_SHADER, source);
+    err = shaderFromSource(program, GL_COMPUTE_SHADER, source);
     
     free(source);
     return err;
 }
 
-code shaderLoadVF(GLuint* shader, const char* vertPath, const char* fragPath) {
-    code err = CODE_OK;
+code shaderLoadVF(GLuint* program, const char* vertPath, const char* fragPath) {
+    code err = RC_OK;
     
     char *vertSrc = NULL, *fragSrc = NULL; 
-    if (err = loadFile(&vertSrc, vertPath)) return err;
-    if (err = loadFile(&fragSrc, fragPath)) goto cleanup;
+    if ((err = loadFile(&vertSrc, vertPath)) < 0) return err;
+    if ((err = loadFile(&fragSrc, fragPath)) < 0) goto cleanup;
     
-    err = shaderFromSourceVF(shader, vertSrc, fragSrc);
+    err = shaderFromSourceVF(program, vertSrc, fragSrc);
     
 cleanup:
     free(vertSrc);

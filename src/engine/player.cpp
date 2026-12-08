@@ -47,7 +47,7 @@ void Player::update() {
         ? RUN_SPEED 
         : WALK_SPEED;
 
-    m_pos += rotated_dir * getDeltaTime() * speed;
+    m_pos += rotated_dir * (f32)getDeltaTime() * speed;
 }
 
 glm::vec3 Player::getPos() const {

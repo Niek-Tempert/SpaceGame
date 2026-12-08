@@ -1,6 +1,6 @@
 #include "time_provider.hpp"
 
-TimeProvider::TimeProvider(const f32* time, const f32* deltaTime) {
+TimeProvider::TimeProvider(const f64* time, const f64* deltaTime) {
 	m_time = time;
 	m_deltaTime = deltaTime;
 }
@@ -10,10 +10,10 @@ TimeProvider::TimeProvider(const TimeProvider* provider) {
 	m_deltaTime = provider->m_deltaTime;
 }
 
-f32 TimeProvider::getTime() const {
+f64 TimeProvider::getTime() const {
 	return *m_time;
 }
 
-f32 TimeProvider::getDeltaTime() const {
+f64 TimeProvider::getDeltaTime() const {
 	return *m_deltaTime;
 }

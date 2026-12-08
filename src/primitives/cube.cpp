@@ -44,6 +44,6 @@ std::vector<u32> Cube::getIndices() const {
 
 GLuint Cube::getShader() const {
     GLuint shader = 0;
-    if (shaderLoadVF(&shader, SHADER_PATH "unlit.vert", SHADER_PATH "unlit.frag")) throw;
+    IGNORE(shaderLoadVF(&shader, SHADER_PATH "unlit.vert", SHADER_PATH "unlit.frag"));
     return shader;
 }

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef BASE_GLUTILS_H
+#define BASE_GLUTILS_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -7,9 +8,11 @@ extern "C" {
 #include <glad/glad.h>
 #include "error.h"
 
-NODISCARD code shaderLoadCompute(GLuint* shader, const char* filepath);
-NODISCARD code shaderLoadVF(GLuint* shader, const char* vertPath, const char* fragPath);
+NODISCARD code shaderLoadCompute(GLuint* program, const char* filepath);
+NODISCARD code shaderLoadVF(GLuint* program, const char* vertPath, const char* fragPath);
 
 #ifdef __cplusplus
 }
+#endif
+
 #endif

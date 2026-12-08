@@ -20,5 +20,5 @@ public:
 private:
 	GLWindow m_window;
 	Scene m_scene;
-	f32 m_time, m_deltaTime;
+	f64 m_time, m_deltaTime;
 };

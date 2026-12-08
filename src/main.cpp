@@ -1,6 +1,6 @@
 #include <engine/engine.hpp>
 
-i32 main() {
+int main() {
 	Engine engine{};
 	engine.exec();
 }

@@ -60,6 +60,6 @@ std::vector<u32> BlockSelect::getIndices() const {
 
 GLuint BlockSelect::getShader() const {
     GLuint shader = 0;
-    if (shaderLoadVF(&shader, SHADER_PATH "black.vert", SHADER_PATH "black.frag")) throw;
+    IGNORE(shaderLoadVF(&shader, SHADER_PATH "black.vert", SHADER_PATH "black.frag"));
     return shader;
 }
