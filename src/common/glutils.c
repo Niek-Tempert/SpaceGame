@@ -4,6 +4,9 @@
 
 #include "mem.h"
 
+static char* errFrag = "#version 330\nout vec4 fragment;\nvoid main() {\nfragment = vec4(1.0f, 0.0f, 1.0f, 1.0);\n}\n";
+static char* errVert = "#version 330\nuniform mat4 MVP;\nin vec3 vPos;\nvoid main() {\ngl_Position = MVP * vec4(vPos, 1.0);\n}\n";
+
 NODISCARD static code loadFile(char** data, const char* filepath) {
     code err = RC_OK;
 
@@ -127,7 +130,7 @@ code shaderLoadVF(GLuint* program, const char* vertPath, const char* fragPath) {
     code err = RC_OK;
     
     char *vertSrc = NULL, *fragSrc = NULL; 
-    if ((err = loadFile(&vertSrc, vertPath)) < 0) return err;
+    if ((err = loadFile(&vertSrc, vertPath)) < 0) goto cleanup;
     if ((err = loadFile(&fragSrc, fragPath)) < 0) goto cleanup;
     
     err = shaderFromSourceVF(program, vertSrc, fragSrc);
@@ -135,6 +138,10 @@ code shaderLoadVF(GLuint* program, const char* vertPath, const char* fragPath) {
 cleanup:
     free(vertSrc);
     free(fragSrc);
+
+    if (err < 0) {
+        err = shaderFromSourceVF(program, errVert, errFrag);
+    }
 
     return err;
 }

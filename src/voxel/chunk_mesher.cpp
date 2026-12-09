@@ -1,10 +1,9 @@
 #include "chunk_mesher.hpp"
 
-#include <iostream>
-
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
 
+#include <common/error.h>
 #include <common/helpers.h>
 #include <common/glutils.h>
 #include <glm/ext/matrix_transform.hpp>
@@ -21,10 +20,12 @@ ChunkMesher::ChunkMesher(const Voxel* parent) :
 	, m_texture() {
 	Renderable::init();
 
+	const char* path = IMAGE_PATH "white_wool.png";
+
 	i32 width, height, nrChannels;
-	u8* data = stbi_load(IMAGE_PATH "white_wool.png", &width, &height, &nrChannels, 0);
+	u8* data = stbi_load(path, &width, &height, &nrChannels, 0);
 	if (!data) {
-		std::cout << "Failed to load texture\n";
+		MSG(RC_EFILE, "Failed to load texture: %s", path);
 		return;
 	}
 	

@@ -1,10 +1,11 @@
 #include "glwindow.hpp"
 
+#include <common/error.h>
+
 #include <glad/glad.h>
-#include <iostream>
 
 static void error_callback(i32 error, const char* description) {
-	std::cerr << "Error: " << description << "\n";
+	MSG(RC_ERR, description);
 }
 
 GLWindow::GLWindow()

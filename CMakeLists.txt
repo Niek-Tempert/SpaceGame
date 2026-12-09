@@ -5,9 +5,11 @@ project(
     LANGUAGES C CXX
 )
 
-add_compile_definitions(CODE_LOG)
-add_compile_options(-Wreturn-type -Wuninitialized -fno-exceptions)
+add_compile_definitions(MSG_LOG)
+add_compile_options(-Wreturn-type -fno-exceptions)
 
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
