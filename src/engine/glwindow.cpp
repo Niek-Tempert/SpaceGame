@@ -10,8 +10,8 @@ static void error_callback(i32 error, const char* description) {
 
 GLWindow::GLWindow()
 	: m_window()
-    , m_focussed(false)
     , m_fullscreen(false)
+    , m_focussed(false)
     , m_input() {
     glfwSetErrorCallback(error_callback);
 

@@ -6,7 +6,7 @@ project(
 )
 
 add_compile_definitions(MSG_LOG)
-add_compile_options(-Wreturn-type -fno-exceptions)
+add_compile_options(-Wreturn-type $<$<COMPILE_LANGUAGE:CXX>:-Wreorder> -g -fno-exceptions $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti>)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)

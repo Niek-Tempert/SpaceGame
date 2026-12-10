@@ -15,13 +15,15 @@ static GLenum getRenderMode(RenderConfig config) {
 
 Renderable::Renderable(const CameraProvider* parent, RenderConfig config)
 	: CameraProvider(parent)
+	, m_vao()
 	, m_shader()
+	, m_vertCt()
+	, m_idxCt()
 	, m_vertBuff()
 	, m_colBuff()
 	, m_normBuff()
 	, m_uvBuff()
 	, m_idxBuff()
-	, m_vao()
 	, m_renderConfig(config) {
 }
 

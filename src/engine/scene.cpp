@@ -41,8 +41,9 @@ Scene::Scene(const Engine* parent)
 	, m_crossair(this)
 	, m_voxels()
 	, m_player(this)
+	, m_moonSpeed(1.f)
 	, m_view(glm::mat4(1.0f))
-	, m_moonSpeed(1.f) {
+	, m_proj(glm::mat4(1.0f)) {
 	buildVoxel(&m_planet, 16, { 0, -17, 0 });
 	buildVoxel(&m_moon, 8, { 0, 0, 32 });
 
